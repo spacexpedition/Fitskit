@@ -41,9 +41,9 @@ jobs:
       - name: Account settings (from the repository secret)
         shell: pwsh
         env:
-          KEY: ${{ secrets.FITSKIT_FIREBASE_API_KEY }}
+          KEY: ${{ secrets.FITSKIT_FIREBASE_API_KEY || vars.FITSKIT_FIREBASE_API_KEY }}
         run: |
-          if (-not $env:KEY) { throw "Set the FITSKIT_FIREBASE_API_KEY secret first." }
+          if (-not $env:KEY) { throw "FITSKIT_FIREBASE_API_KEY is empty. Add it under Settings > Secrets and variables > Actions > Repository secrets (not Environment, Codespaces or Dependabot)." }
           @{ firebase_api_key = $env:KEY } | ConvertTo-Json | Set-Content -Encoding utf8 packaging\auth_config.json
 
       - name: Install and test
