@@ -163,6 +163,18 @@ Done when: the window app feels calm: one toolbar, settings in popups, one sideb
 
 Limits: the check runs on the user's own computer, so a technical user could get around it by editing the code; it keeps use to people with an account, it is not copy protection.
 
+## Code signing (SignPath, free for open source) 🔨
+(Asked for on 2026-12-20: "how to get installer signed?"; you picked option 1, SignPath Foundation, and the MIT licence.)
+
+| # | Task | Status | Comment |
+|---|---|---|---|
+| C.1 | Public repository | ✅ | github.com/spacexpedition/Fitskit, MIT. Left out: your FITS data, the pranav folder, the Firebase key (.gitignore). README has a Download section; CODE_SIGNING_POLICY.md has the roles and privacy notes SignPath asks for. |
+| C.2 | Automatic build on GitHub | ✅ | .github/workflows/release.yml: on a v* tag, GitHub's Windows machine runs the tests, builds the installer (self-test included) and makes a draft release. The SignPath step switches on when its token is set. |
+| C.3 | Firebase key as a repository secret | ⬜ | You: Settings > Secrets and variables > Actions > New repository secret FITSKIT_FIREBASE_API_KEY (the proxy here can't set secrets). |
+| C.4 | First release v0.6.0 | ⬜ | After C.3: tag v0.6.0, check the draft, Publish. |
+| C.5 | Apply to SignPath Foundation | ⬜ | You: 2-factor login on GitHub, then the form on signpath.org. |
+| C.6 | Signed releases | ⬜ | After acceptance: SIGNPATH_API_TOKEN secret + SIGNPATH_ORGANIZATION_ID variable, project "fitskit", policy "release-signing", artifact configuration "installer". |
+
 ## Change log
 
 - 2026-12-18: Tasks 1.1–1.4 built (18 tests passing).
@@ -191,3 +203,4 @@ Limits: the check runs on the user's own computer, so a technical user could get
 - 2026-12-20: Mandatory Google sign-in (S.1–S.4): sign-in window in the window app, `fitskit login/logout/account`, remembered 30 days, optional allow-list. Manual and RELEASING.md updated. 123 tests pass on Linux.
 - 2026-12-20: Google sign-in replaced by email + password accounts (A.2–A.5): Create account / Sign in / Forgot password in both apps, kept in a free Firebase project, remembered 30 days. 123 tests pass on Linux.
 - 2026-12-20: Accounts live (A.6, A.7): Firebase project fitskit-4359a set up, live check passed, "too many tries" after sign-up fixed, installer rebuilt (sign-in window first). 124 tests on Windows.
+- 2026-12-20: fitskit is public on GitHub (MIT) with an automatic Windows build and a SignPath-ready signing step (C.1, C.2).
