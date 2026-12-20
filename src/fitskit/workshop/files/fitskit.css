@@ -1,0 +1,30 @@
+/* @theme fitskit
+   Marp theme for the fitskit workshop: quiet greys and one star colour (src/fitskit/theme).
+   Use it with front matter  theme: fitskit  (and  marp --theme-set fitskit.css  when exporting).
+   Add  <!-- _class: title -->  to a slide for the dark title look with the star. */
+@import 'default';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap');
+
+section {
+  background: #fafaf7; color: #16171c;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 28px; line-height: 1.45;
+  padding: 64px 72px;
+}
+h1, h2 { font-weight: 600; letter-spacing: -0.5px; color: #16171c; }
+strong { color: #16171c; font-weight: 600; }
+a { color: #915c00; }
+code { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; background: #f1f1ec;
+       color: #16171c; padding: 2px 6px; border-radius: 4px; }
+pre { background: #f1f1ec; border: 1px solid #e3e3dc; border-radius: 6px; padding: 16px 20px; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; } th { color: #5d606a; font-weight: 600; }
+th, td { border-bottom: 1px solid #e3e3dc; padding: 6px 12px; }
+section::after { color: #5d606a; font-size: 18px; }   /* page number */
+
+section.title { background: #0e0f13; color: #ececf0; justify-content: center; }
+section.title h1 { color: #ececf0; font-size: 68px; line-height: 1.05; margin: 0 0 12px; }
+section.title h1::before {
+  content: ""; display: block; width: 56px; height: 56px; margin-bottom: 28px; background: #f4c45a;
+  clip-path: path('M28 0 C29.4 16.2 36.3 23.1 56 28 C36.3 32.9 29.4 39.8 28 56 C26.6 39.8 19.7 32.9 0 28 C19.7 23.1 26.6 16.2 28 0 Z');
+}
+section.title p { color: #9a9eab; }

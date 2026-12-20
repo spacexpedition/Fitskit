@@ -1,0 +1,12 @@
+# build output
+dist/
+build/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.venv/
+# never commit: the account-service key (the build writes it from a GitHub secret)
+src/fitskit/auth_config.json
+packaging/auth_config.json
+# Google Drive leaves these everywhere
+desktop.ini

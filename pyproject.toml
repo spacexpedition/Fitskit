@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fitskit"
+version = "0.6.0"
+description = "Look at, calibrate and measure FITS images from a GUI or the command line"
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["astronomy", "FITS", "photometry", "calibration", "teaching"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Topic :: Scientific/Engineering :: Astronomy",
+]
+dependencies = [
+    "numpy",
+    "astropy>=6",
+    "matplotlib",
+    "typer>=0.12",
+    "rich",
+    "tkinterdnd2>=0.4",
+    "questionary>=2",
+    "PySide6>=6.7",
+    "pyyaml",
+    "astroscrappy",
+    "photutils>=2",
+    "astroalign>=2.5",
+    "astroquery",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "build", "twine", "nbformat", "nbclient", "ipykernel"]
+installer = ["pyinstaller>=6.10"]
+workshop = ["jupyterlab"]
+
+[project.scripts]
+fitskit = "fitskit.cli:app"
+
+[project.gui-scripts]
+fitskit-gui = "fitskit.gui:main"
+
+[tool.setuptools.package-data]
+"fitskit.workshop" = ["files/*", "files/solutions/*"]
+"fitskit.theme" = ["fitskit.png", "fitskit.ico"]
+"fitskit.manual" = ["index.html", "img/*"]
+"fitskit" = ["auth_config.json"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# fd-level capture makes Tcl/Tk fail to load intermittently on Windows; sys-level capture avoids it
+addopts = "--capture=sys"
+filterwarnings = ["ignore::astropy.wcs.FITSFixedWarning"]
+markers = ["slow: uses the full-size Hanle frames"]

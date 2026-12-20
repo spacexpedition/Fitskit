@@ -1,0 +1,16 @@
+fitskit looks at, calibrates and measures astronomy images (FITS files).
+
+This installer gives you two apps that do the same things:
+
+  fitskit            the window app: open images, click, see, measure
+  fitskit terminal   the command app: type commands, repeat work on many files
+
+Both come with the user manual (Start menu > fitskit > fitskit user manual),
+which explains every menu item and every command in plain words.
+
+Nothing else is needed: Python and everything fitskit uses are included.
+No administrator rights are needed. Your images are never changed.
+
+Only two features use the internet, and only if you ask for them:
+plate solving (astrometry.net, needs your own free key) and real magnitudes
+from the APASS catalogue. The optional AI helper is off until you turn it on.

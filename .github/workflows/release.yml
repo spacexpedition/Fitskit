@@ -1,0 +1,91 @@
+# Builds the Windows installer on GitHub's Windows machines, tests it, and (once SignPath has
+# accepted fitskit) has it signed by SignPath Foundation. Run it by pushing a tag like v0.6.0,
+# or by hand from the Actions tab.
+#
+# Repository settings it needs (Settings > Secrets and variables > Actions):
+#   secret   FITSKIT_FIREBASE_API_KEY   the Firebase Web API key (accounts)
+#   secret   SIGNPATH_API_TOKEN         from SignPath (only after acceptance; without it the build is unsigned)
+#   variable SIGNPATH_ORGANIZATION_ID   from SignPath
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write  # to create the GitHub release
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+      SIGNING: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Account settings (from the repository secret)
+        shell: pwsh
+        env:
+          KEY: ${{ secrets.FITSKIT_FIREBASE_API_KEY }}
+        run: |
+          if (-not $env:KEY) { throw "Set the FITSKIT_FIREBASE_API_KEY secret first." }
+          @{ firebase_api_key = $env:KEY } | ConvertTo-Json | Set-Content -Encoding utf8 packaging\auth_config.json
+
+      - name: Install and test
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[installer,dev]"
+          python -m pytest -q
+
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+
+      - name: Build the installer (program, self-test, manual, setup.exe)
+        shell: pwsh
+        run: .\packaging\build_installer.ps1 -Out dist\installer
+
+      - name: Upload the unsigned installer
+        id: unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: fitskit-windows-unsigned
+          path: |
+            dist/installer/fitskit-setup-*.exe
+            dist/installer/fitskit-user-manual.pdf
+
+      - name: Sign with SignPath (after acceptance)
+        if: env.SIGNING == 'true'
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: fitskit
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: installer
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: dist/signed
+
+      - name: Use the signed installer
+        if: env.SIGNING == 'true'
+        shell: pwsh
+        run: Copy-Item dist\signed\*.exe dist\installer\ -Force
+
+      - name: Publish the GitHub release (tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true  # you check it, then press Publish
+          files: |
+            dist/installer/fitskit-setup-*.exe
+            dist/installer/fitskit-user-manual.pdf
+          fail_on_unmatched_files: true
