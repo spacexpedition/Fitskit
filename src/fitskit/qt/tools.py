@@ -322,6 +322,7 @@ class RealMagDialog(QDialog):
         lay.addWidget(intro)
         row = QHBoxLayout()
         self.frames_label = QLabel()
+        self.frames_label.setTextFormat(Qt.PlainText)
         row.addWidget(self.frames_label, 1)
         b = QPushButton("Choose frames…")
         b.clicked.connect(self.choose_frames)

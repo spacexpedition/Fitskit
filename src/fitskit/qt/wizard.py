@@ -118,6 +118,7 @@ class StepPage(QWizardPage):
             row.addWidget(b)
         lay.addLayout(row)
         self.found = QLabel(" ")
+        self.found.setTextFormat(Qt.PlainText)
         lay.addWidget(self.found)
 
         row = QHBoxLayout()

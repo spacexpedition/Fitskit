@@ -239,6 +239,10 @@ def v_minus_c(i: int, scale: float = 1.0) -> float:
     return -2.5 * math.log10(STARS["V"][2] / STARS["C1"][2]) + variable_delta_mag(i)
 
 
+MAX_DOWNLOAD = 1 << 30   # 1 GB: a practice zip is far smaller
+MAX_UNPACKED = 4 << 30   # 4 GB unpacked, so a "zip bomb" can't fill the disk
+
+
 def download_sample(url: str, folder: str | Path, timeout: float = 120) -> list[Path]:
     """Download a zip of FITS frames and unpack it safely into folder."""
     import io
@@ -250,9 +254,11 @@ def download_sample(url: str, folder: str | Path, timeout: float = 120) -> list[
     folder.mkdir(parents=True, exist_ok=True)
     try:
         with urllib.request.urlopen(url, timeout=timeout) as r:
-            blob = r.read()
+            blob = r.read(MAX_DOWNLOAD + 1)
     except OSError as e:
         raise ValueError(f"couldn't download {url}: {getattr(e, 'reason', e)}") from e
+    if len(blob) > MAX_DOWNLOAD:
+        raise ValueError(f"{url} is bigger than {MAX_DOWNLOAD >> 20} MB; download it by hand instead")
     try:
         zf = zipfile.ZipFile(io.BytesIO(blob))
     except zipfile.BadZipFile as e:
@@ -262,6 +268,8 @@ def download_sample(url: str, folder: str | Path, timeout: float = 120) -> list[
 
 def extract_zip(zf: zipfile.ZipFile, folder: Path) -> list[Path]:
     root = folder.resolve()
+    if sum(i.file_size for i in zf.infolist()) > MAX_UNPACKED:
+        raise ValueError(f"the zip would unpack to more than {MAX_UNPACKED >> 30} GB; refusing")
     written = []
     for info in zf.infolist():
         target = (folder / info.filename).resolve()

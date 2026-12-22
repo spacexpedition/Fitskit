@@ -194,9 +194,11 @@ class HeaderPanel(QWidget):
         r = rows[0].row()
         key, value, meaning = (self.table.item(r, c).text() for c in range(3))
         if key in ("COMMENT", "HISTORY", ""):
-            self.meaning.setText(f"{key or 'Blank card'}: a free-text note.")
+            self.meaning.setText(html.escape(f"{key or 'Blank card'}: a free-text note."))
             return
-        self.meaning.setText(f"<b>{key}</b> = {value}<br><br>{meaning or 'No explanation for this keyword yet.'}")
+        # header text comes from the file, so escape it (a crafted header must not inject HTML)
+        self.meaning.setText(f"<b>{html.escape(key)}</b> = {html.escape(value)}<br><br>"
+                             f"{html.escape(meaning or 'No explanation for this keyword yet.')}")
         try:
             comment = self.header.comments[key] if self.header is not None else ""
         except (KeyError, IndexError):
@@ -221,6 +223,7 @@ class ProjectPanel(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(4, 4, 4, 4)
         self.label = QLabel("No project open. File > Open project folder, or run the calibration wizard.")
+        self.label.setTextFormat(Qt.PlainText)  # shows folder names
         self.label.setWordWrap(True)
         lay.addWidget(self.label)
         self.table = QTableWidget(0, 4)
@@ -614,6 +617,7 @@ class MainWindow(QMainWindow):
         # status bar: what is open, where the mouse is, what is running, the last command
         sb = self.statusBar()
         self.file_label = QLabel()
+        self.file_label.setTextFormat(Qt.PlainText)  # shows file names
         self.file_label.setProperty("role", "muted")
         self.sat_label = QLabel()
         self.sat_label.setProperty("role", "warn")

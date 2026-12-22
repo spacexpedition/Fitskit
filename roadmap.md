@@ -175,6 +175,16 @@ Limits: the check runs on the user's own computer, so a technical user could get
 | C.5 | Apply to SignPath Foundation | 🔨 | Form submitted 2026-12-22 (build system: GitHub Actions). Waiting for SignPath's reply by email. |
 | C.6 | Signed releases | ⬜ | After acceptance: SIGNPATH_API_TOKEN secret + SIGNPATH_ORGANIZATION_ID variable, project "fitskit", policy "release-signing", artifact configuration "installer". |
 
+## Security review (2026-12-22)
+
+| # | Task | Status | Comment |
+|---|------|--------|---------|
+| S.1 | Automated scans | ✅ | bandit (no high findings), secrets in git history (none), pip-audit (1 Pillow CVE in ImageMath, a part fitskit doesn't use). |
+| S.2 | Hand review | ✅ | Sign-in, AI helper, pipeline/log replay, downloads, FITS loading, installer, GitHub workflow and release. |
+| S.3 | Fixes | ✅ | FITS header text and file names shown as plain text (no HTML injection); sample downloads capped (1 GB, 4 GB unpacked, zip-bomb guard); workflow actions pinned to exact commits. tests/test_security.py. 126 tests pass. |
+| S.4 | Your settings | ⬜ | Restrict the Firebase key to the Identity Toolkit API, turn on email enumeration protection, Dependabot alerts, protect the release branch and v* tags. |
+| S.5 | Release 0.6.1 with the fixes | ⬜ | Bump version and push to release when you want the fixes in the installer. |
+
 ## Change log
 
 - 2026-12-18: Tasks 1.1–1.4 built (18 tests passing).
@@ -207,3 +217,4 @@ Limits: the check runs on the user's own computer, so a technical user could get
 - 2026-12-20: First GitHub build passed (C.3, C.4): draft release fitskit 0.6.0 with the unsigned installer and the manual, waiting for you to Publish.
 - 2026-12-22: SignPath Foundation application submitted (C.5); waiting for their answer.
 - 2026-12-22: fitskit 0.6.0 published on GitHub (C.4).
+- 2026-12-22: Security review (S.1–S.3): three fixes, no critical issues; settings for you listed in S.4.
