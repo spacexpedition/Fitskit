@@ -8,7 +8,7 @@ This file is updated after every task.
 
 Status key: ✅ built · 🔨 in progress · ⬜ remaining
 
-Last updated: 2026-12-20 (Accounts (sign up / sign in, email + password) done for both apps; the installer is rebuilt with them. Windows installer done: D:\FIST\windows installer\fitskit-setup-0.6.0.exe installs the window app, the terminal app and the user manual. Hands-on Windows check done, two crashes found and fixed; 113 tests pass on Windows. Before that: Window app decluttered on your feedback: one toolbar, popups for settings, status bar, star theme in Dark and Light; 111 tests pass on Linux. Windows check done. Left for you: usability sessions 2.9/3.9, workshop dry run 5.6, PyPI upload, 6.8 a real-sky check.)
+Last updated: 2026-12-22 (Clean-up of unused code in a pull request, waiting for you to merge. Before that: Accounts (sign up / sign in, email + password) done for both apps; the installer is rebuilt with them. Windows installer done: D:\FIST\windows installer\fitskit-setup-0.6.0.exe installs the window app, the terminal app and the user manual. Hands-on Windows check done, two crashes found and fixed; 113 tests pass on Windows. Before that: Window app decluttered on your feedback: one toolbar, popups for settings, status bar, star theme in Dark and Light; 111 tests pass on Linux. Windows check done. Left for you: usability sessions 2.9/3.9, workshop dry run 5.6, PyPI upload, 6.8 a real-sky check.)
 
 ---
 
@@ -185,6 +185,17 @@ Limits: the check runs on the user's own computer, so a technical user could get
 | S.4 | Your settings | ⬜ | Restrict the Firebase key to the Identity Toolkit API, turn on email enumeration protection, Dependabot alerts, protect the release branch and v* tags. |
 | S.5 | Release 0.6.1 with the fixes | ⬜ | Bump version and push to release when you want the fixes in the installer. |
 
+## Clean-up of unused code (2026-12-22) 🔨
+(Asked for on 2026-12-22: an audit for over-engineering, then "go for those four".)
+
+| # | Task | Status | Comment |
+|---|------|--------|---------|
+| U.1 | Remove the classic Tkinter viewer | ✅ | `gui/viewer.py`, its tests, `fitskit gui --classic` and the tkinterdnd2 dependency are gone (replaces 1.5–1.8; the Qt app does the same). If the window app won't start, the terminal commands still work. |
+| U.2 | Remove the zip install scripts | ✅ | install.ps1, uninstall.ps1 and the Windows zip are gone; the Inno Setup installer is the one way to install on Windows. |
+| U.3 | Remove unused names | ✅ | thumbnail, STEP_ORDER, MONO, panels_menu, theme.image_cmap/toggle/other, the practice data's unused "truth" list. |
+| U.4 | Remove the progress pop-up that never appeared | ✅ | Jobs show in the status bar, as before. |
+| U.5 | Merge the pull request | ⬜ | Yours to merge. Then run the Windows build once (it was not run for this change). |
+
 ## Change log
 
 - 2026-12-18: Tasks 1.1–1.4 built (18 tests passing).
@@ -218,3 +229,4 @@ Limits: the check runs on the user's own computer, so a technical user could get
 - 2026-12-22: SignPath Foundation application submitted (C.5); waiting for their answer.
 - 2026-12-22: fitskit 0.6.0 published on GitHub (C.4).
 - 2026-12-22: Security review (S.1–S.3): three fixes, no critical issues; settings for you listed in S.4.
+- 2026-12-22: Clean-up (U.1–U.4): classic Tkinter viewer, zip install scripts, unused names and an unused progress pop-up removed; one dependency fewer (tkinterdnd2). All 122 tests pass on Linux, real Hanle frames included, and selftest is 12/12. The Windows build was not run.

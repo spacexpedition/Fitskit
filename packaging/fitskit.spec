@@ -6,7 +6,7 @@ import os
 from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_submodules, copy_metadata
 
 datas, binaries, hiddenimports = [], [], []
-for pkg in ("astroscrappy", "astroalign", "photutils", "tkinterdnd2", "questionary"):
+for pkg in ("astroscrappy", "astroalign", "photutils", "questionary"):
     d, b, h = collect_all(pkg)
     datas += d
     binaries += b

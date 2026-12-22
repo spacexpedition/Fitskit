@@ -1,4 +1,5 @@
-# Builds the Windows release: dist\fitskit\ (fitskit.exe + fitskit-gui.exe) and dist\fitskit-windows-VERSION.zip.
+# Builds the Windows release: dist\fitskit\ (fitskit.exe + fitskit-gui.exe).
+# build_installer.ps1 runs this and then makes the installer.
 # Run from the fitskit folder with the project's venv active:  .\packaging\build_windows.ps1
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path $PSScriptRoot -Parent)
@@ -20,11 +21,7 @@ if (-not (Test-Path src\fitskit\auth_config.json)) {
 pyinstaller packaging\fitskit.spec --noconfirm --distpath dist --workpath build\pyinstaller; Check "PyInstaller"
 $built = (& dist\fitskit\fitskit.exe --version).Trim()
 if ($built -ne "fitskit $version") { throw "The built program says '$built', expected 'fitskit $version'." }
-Copy-Item packaging\install.ps1, packaging\uninstall.ps1 dist\fitskit\
 Copy-Item docs\USER_GUIDE.md dist\fitskit\
 Write-Host "Self-test of the built program..."
 & dist\fitskit\fitskit.exe selftest; Check "The built program's self-test"
-$zip = "dist\fitskit-windows-$version.zip"
-if (Test-Path $zip) { Remove-Item $zip }
-Compress-Archive -Path dist\fitskit -DestinationPath $zip
-Write-Host "Built $zip"
+Write-Host "Built dist\fitskit"

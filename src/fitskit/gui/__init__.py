@@ -1,23 +1,11 @@
-"""Window apps. `fitskit gui` opens the Qt app; the Tkinter viewer stays as `fitskit gui --classic`."""
+"""The window app: `fitskit gui` opens it."""
 
 
-def qt_available() -> bool:
-    try:
-        import PySide6  # noqa: F401
-        return True
-    except ImportError:
-        return False
+def run(paths=(), mode: str = "single", wizard: bool = False, tutorial: bool = False):
+    """Open the window app. Imported lazily so the CLI works without a display or Qt."""
+    from ..qt import run as run_qt
 
-
-def run(paths=(), mode: str = "single", classic: bool = False, wizard: bool = False, tutorial: bool = False):
-    """Open the window app. Imported lazily so the CLI works without a display or Qt/Tk."""
-    if not classic and qt_available():
-        from ..qt import run as run_qt
-
-        return run_qt(paths, mode, wizard, tutorial)
-    from .viewer import run as run_tk
-
-    run_tk(paths, mode)
+    run_qt(paths, mode, wizard, tutorial)
 
 
 def main():
@@ -28,4 +16,4 @@ def main():
     run(args[:2], "compare" if len(args) == 2 else "single", tutorial="--tutorial" in sys.argv)
 
 
-__all__ = ["run", "qt_available", "main"]
+__all__ = ["run", "main"]

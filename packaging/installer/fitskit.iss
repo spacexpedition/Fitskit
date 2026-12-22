@@ -49,7 +49,7 @@ Name: "addpath"; Description: "Let 'fitskit' work in any command window (adds it
 
 [Files]
 ; one shared program folder; both apps use it
-Source: "{#Dist}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "install.ps1,uninstall.ps1,desktop.ini"
+Source: "{#Dist}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "desktop.ini"
 Source: "fitskit-terminal.cmd"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\src\fitskit\manual\index.html"; DestDir: "{app}\manual"; Flags: ignoreversion
 Source: "..\..\src\fitskit\manual\img\*"; DestDir: "{app}\manual\img"; Flags: ignoreversion

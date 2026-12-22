@@ -25,8 +25,6 @@ from ..pipeline import EXPLAIN, run_bias, run_calibrate, run_flat
 from ..project import Project
 from . import worker
 
-MONO = "font-family: Consolas, 'Courier New', monospace;"
-
 
 def _guess(base: Path, *names) -> str:
     for root in (base, base.parent, Path.cwd(), Path.cwd().parent):

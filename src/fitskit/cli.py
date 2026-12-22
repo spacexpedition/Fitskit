@@ -245,20 +245,12 @@ def preview(
         _launch_gui([path], "single")
 
 
-def _launch_gui(paths, mode, classic=False, wizard=False, tutorial=False):
+def _launch_gui(paths, mode, wizard=False, tutorial=False):
     try:
         from .gui import run
-    except ImportError as e:  # pragma: no cover
-        _fail(f"the window app can't start: {e}")
-    try:
-        run(paths, mode, classic=classic, wizard=wizard, **({"tutorial": True} if tutorial else {}))
-    except ImportError as e:  # e.g. a Python built without Tkinter, for --classic
-        _fail(f"the window app can't start: {e}. On Windows, reinstall Python from python.org "
-              "with 'tcl/tk and IDLE' ticked.")
-    except Exception as e:
-        if type(e).__name__ == "TclError":
-            _fail(f"the viewer can't open a window here ({e}). The fitskit commands still work.")
-        raise
+        run(paths, mode, wizard=wizard, tutorial=tutorial)
+    except ImportError as e:
+        _fail(f"the window app can't start: {e}. The fitskit commands still work.")
 
 
 @app.command(rich_help_panel="Look at files")
@@ -268,7 +260,6 @@ def gui(
     compare: bool = typer.Option(False, "--compare", help="Show two files side by side (the default for two files)."),
     blink: bool = typer.Option(False, "--blink", help="Flick between two files to spot differences."),
     wizard: bool = typer.Option(False, "--wizard", help="Start the calibration wizard (Bias -> Flat -> Calibrate)."),
-    classic: bool = typer.Option(False, "--classic", help="Use the simple Tkinter viewer from phase 1."),
     tutorial: bool = typer.Option(False, "--tutorial", help="Start the step-by-step tutorial (uses practice data)."),
 ):
     """Open the fitskit window app (drag FITS files onto it, or use File > Open).
@@ -282,13 +273,11 @@ def gui(
         _fail("--compare and --blink need two files")
     if compare and blink:
         _fail("choose --compare or --blink, not both")
-    if (wizard or tutorial) and classic:
-        _fail("the wizard and tutorial are only in the new window app; leave out --classic")
     mode = "blink" if blink else "compare" if len(paths) == 2 else "single"
     if tutorial:
         _launch_gui(paths, mode, tutorial=True)
-    elif wizard or classic:
-        _launch_gui(paths, mode, classic=classic, wizard=wizard)
+    elif wizard:
+        _launch_gui(paths, mode, wizard=True)
     else:
         _launch_gui(paths, mode)
 

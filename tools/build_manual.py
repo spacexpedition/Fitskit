@@ -403,7 +403,7 @@ open a new terminal, then <code>fitskit ai use gemini</code>.</li></ul>
 <tr><td>“'fitskit' is not recognized”</td><td>Use the <b>fitskit terminal</b> shortcut, or open a new terminal after installing.</td></tr>
 <tr><td>The image looks black</td><td>View &gt; Display settings: Scale <code>zscale</code>, Stretch <code>asinh</code>.</td></tr>
 <tr><td>Plate solve fails</td><td>Check your key (section 8) and your internet connection.</td></tr>
-<tr><td>The window app won't start</td><td>The terminal app still works. <code>fitskit gui --classic</code> opens the simple viewer.</td></tr>
+<tr><td>The window app won't start</td><td>The terminal app still works. <code>fitskit preview file.fits</code> saves a picture you can open.</td></tr>
 <tr><td>Need more detail for a bug report</td><td><code>set FITSKIT_DEBUG=1</code>, then run the command again.</td></tr></table>""")
 
     page = f"""<!DOCTYPE html>

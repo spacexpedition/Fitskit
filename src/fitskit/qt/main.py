@@ -591,7 +591,6 @@ class MainWindow(QMainWindow):
         cm.addAction(self.act_compare)
         v.addSeparator()
         pm = v.addMenu("Pa&nels")
-        self.panels_menu = pm
         for d in self.docks.values():
             pm.addAction(d.toggleViewAction())
         v.addAction(self.act_reset)

@@ -3,7 +3,7 @@
 Everything is neutral except the star: it marks the one thing to do next, what you are
 measuring, and the logo. The data stays the brightest thing on screen.
 
-Pick a theme with FITSKIT_THEME=dark|light, or toggle() it (the choice is saved in
+Pick a theme with FITSKIT_THEME=dark|light, or save() a choice (it is saved in
 FITSKIT_HOME, else ~/.fitskit). Nothing else in fitskit should hard-code a colour.
 """
 
@@ -65,10 +65,6 @@ def save(theme: str) -> None:
     f = _settings_file()
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(theme)
-
-
-def other(theme: str | None = None) -> str:
-    return "light" if (theme or current()) == "dark" else "dark"
 
 
 def colors(theme: str | None = None) -> dict[str, str]:
@@ -186,18 +182,6 @@ def apply_qt(app, theme: str | None = None, extra_qss: str = "") -> str:
     return theme
 
 
-def toggle(app=None) -> str:
-    """Switch dark <-> light, remember the choice, and restyle the app if given. Returns the new theme.
-    Plots take the new colours when they are next drawn."""
-    new = other()
-    save(new)
-    if app is not None:
-        apply_qt(app, new)
-    else:
-        apply_mpl(new)
-    return new
-
-
 def mpl_rc(theme: str | None = None) -> dict:
     """matplotlib rcParams so plot frames match the window (image pixels keep their own colormap)."""
     from cycler import cycler
@@ -221,11 +205,6 @@ def _mpl_fonts() -> list[str]:
     return [f for f in ("Inter", "Segoe UI") if f in have] + ["DejaVu Sans"]
 
 
-def image_cmap(theme: str | None = None) -> str:
-    """Images stay grey in both themes: the data is never themed."""
-    return "gray"
-
-
 def apply_mpl(theme: str | None = None) -> None:
     import matplotlib as mpl
 
@@ -246,5 +225,5 @@ def rich_theme(theme: str | None = None):
     })
 
 
-__all__ = ["icon_path", "THEMES", "DEFAULT", "TOKENS", "FONT_UI", "FONT_MONO", "SPACE", "RADIUS", "current", "save", "other",
-           "toggle", "colors", "qss", "qt_palette", "apply_qt", "mpl_rc", "image_cmap", "apply_mpl", "rich_theme"]
+__all__ = ["icon_path", "THEMES", "DEFAULT", "TOKENS", "FONT_UI", "FONT_MONO", "SPACE", "RADIUS", "current", "save",
+           "colors", "qss", "qt_palette", "apply_qt", "mpl_rc", "apply_mpl", "rich_theme"]

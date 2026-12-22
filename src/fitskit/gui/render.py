@@ -1,4 +1,4 @@
-"""Drawing helpers shared by the window apps (Qt now, Tk classic viewer).
+"""Drawing helpers for the window app.
 
 They only touch matplotlib Figure/Axes objects, so they work with any toolkit.
 """
@@ -126,16 +126,6 @@ def cursor_text(img, x: int, y: int, wcs=None, other=None) -> str:
         except Exception:
             pass
     return text
-
-
-def thumbnail(img: np.ndarray, max_size: int = 1024) -> np.ndarray:
-    """Block-average a big image for quick before/after previews."""
-    step = max(1, int(np.ceil(max(img.shape) / max_size)))
-    if step == 1:
-        return img
-    h, w = (img.shape[0] // step) * step, (img.shape[1] // step) * step
-    with np.errstate(invalid="ignore"):
-        return np.nanmean(img[:h, :w].reshape(h // step, step, w // step, step), axis=(1, 3))
 
 
 class Loaded:

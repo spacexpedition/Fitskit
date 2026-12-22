@@ -92,7 +92,6 @@ def test_gui_tutorial_flag(monkeypatch):
     monkeypatch.setattr(cli, "_launch_gui", lambda *a, **k: calls.append(k))
     assert runner.invoke(app, ["gui", "--tutorial"]).exit_code == 0
     assert calls[-1] == {"tutorial": True}
-    assert runner.invoke(app, ["gui", "--tutorial", "--classic"]).exit_code == 1
 
 
 # ------------------------------------------------------------ tutorial --

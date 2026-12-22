@@ -1,4 +1,4 @@
-"""The design theme: dark and light, readable text, the toggle remembers, and the Qt/plot/CLI hooks load."""
+"""The design theme: dark and light, readable text, the choice is remembered, and the Qt/plot/CLI hooks load."""
 import os
 
 import pytest
@@ -28,13 +28,15 @@ def test_text_is_readable(name):
     assert abs(_lum(c["star"]) - _lum(c["blue"])) > 0.04  # A and B differ in lightness, not only hue
 
 
-def test_toggle_remembers(monkeypatch, tmp_path):
+def test_saved_theme_is_remembered(monkeypatch, tmp_path):
     monkeypatch.setenv("FITSKIT_HOME", str(tmp_path))
     monkeypatch.delenv("FITSKIT_THEME", raising=False)
     assert theme.current() == "dark"
-    assert theme.toggle() == "light" and theme.current() == "light"
+    theme.save("light")
+    assert theme.current() == "light"
     assert (tmp_path / "theme.txt").read_text() == "light"
-    assert theme.toggle() == "dark"
+    theme.save("dark")
+    assert theme.current() == "dark"
     monkeypatch.setenv("FITSKIT_THEME", "Light")
     assert theme.current() == "light"
     monkeypatch.setenv("FITSKIT_THEME", "nonsense")

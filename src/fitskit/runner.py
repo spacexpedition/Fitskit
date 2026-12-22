@@ -31,7 +31,6 @@ import yaml
 from . import pipeline
 from .project import Project
 
-STEP_ORDER = ["bias", "flat", "calibrate", "clean", "solve", "align", "phot", "calmag"]
 HEADER = ("# fitskit pipeline. Run it with:  fitskit run {name}\n"
           "# Paths are relative to this file. Set a step to false to skip it.\n")
 
