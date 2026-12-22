@@ -172,7 +172,7 @@ Limits: the check runs on the user's own computer, so a technical user could get
 | C.2 | Automatic build on GitHub | ✅ | .github/workflows/release.yml: on a push to the release branch (or a v* tag), GitHub's Windows machine runs the tests, builds the installer (self-test included) and makes a draft release. The SignPath step switches on when its token is set. |
 | C.3 | Firebase key as a repository secret | ✅ | Added by you as repository secret FITSKIT_FIREBASE_API_KEY (the workflow also accepts a variable of that name). |
 | C.4 | First release v0.6.0 | 🔨 | Built on GitHub (tests + installer passed); draft release has fitskit-setup-0.6.0.exe (143 MB) + the PDF manual. You: check the draft and Publish (creates tag v0.6.0). |
-| C.5 | Apply to SignPath Foundation | ⬜ | You: 2-factor login on GitHub, then the form on signpath.org. |
+| C.5 | Apply to SignPath Foundation | 🔨 | Form submitted 2026-12-22 (build system: GitHub Actions). Waiting for SignPath's reply by email. |
 | C.6 | Signed releases | ⬜ | After acceptance: SIGNPATH_API_TOKEN secret + SIGNPATH_ORGANIZATION_ID variable, project "fitskit", policy "release-signing", artifact configuration "installer". |
 
 ## Change log
@@ -205,3 +205,4 @@ Limits: the check runs on the user's own computer, so a technical user could get
 - 2026-12-20: Accounts live (A.6, A.7): Firebase project fitskit-4359a set up, live check passed, "too many tries" after sign-up fixed, installer rebuilt (sign-in window first). 124 tests on Windows.
 - 2026-12-20: fitskit is public on GitHub (MIT) with an automatic Windows build and a SignPath-ready signing step (C.1, C.2).
 - 2026-12-20: First GitHub build passed (C.3, C.4): draft release fitskit 0.6.0 with the unsigned installer and the manual, waiting for you to Publish.
+- 2026-12-22: SignPath Foundation application submitted (C.5); waiting for their answer.
