@@ -183,7 +183,7 @@ Limits: the check runs on the user's own computer, so a technical user could get
 | S.2 | Hand review | ✅ | Sign-in, AI helper, pipeline/log replay, downloads, FITS loading, installer, GitHub workflow and release. |
 | S.3 | Fixes | ✅ | FITS header text and file names shown as plain text (no HTML injection); sample downloads capped (1 GB, 4 GB unpacked, zip-bomb guard); workflow actions pinned to exact commits. tests/test_security.py. 126 tests pass. |
 | S.4 | Your settings | ⬜ | Restrict the Firebase key to the Identity Toolkit API, turn on email enumeration protection, Dependabot alerts, protect the release branch and v* tags. |
-| S.5 | Release 0.6.1 with the fixes | ⬜ | Bump version and push to release when you want the fixes in the installer. |
+| S.5 | Release 0.6.1 with the fixes | 🔨 | Version 0.6.1 (security fixes + clean-up), manual regenerated, 122 tests pass on Linux. Draft release being built on GitHub; you publish it. |
 
 ## Clean-up of unused code (2026-12-22) ✅
 (Asked for on 2026-12-22: an audit for over-engineering, then "go for those four".)
@@ -230,3 +230,4 @@ Limits: the check runs on the user's own computer, so a technical user could get
 - 2026-12-22: fitskit 0.6.0 published on GitHub (C.4).
 - 2026-12-22: Security review (S.1–S.3): three fixes, no critical issues; settings for you listed in S.4.
 - 2026-12-22: Clean-up (U.1–U.4): classic Tkinter viewer, zip install scripts, unused names and an unused progress pop-up removed; one dependency fewer (tkinterdnd2). All 122 tests pass on Linux, real Hanle frames included, and selftest is 12/12. The Windows build on GitHub passes too, and pull request 1 is merged (U.5).
+- 2026-12-22: Version 0.6.1 prepared (S.5): security fixes and clean-up, manual regenerated, 122 tests pass; draft release built on GitHub.

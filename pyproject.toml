@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fitskit"
-version = "0.6.0"
+version = "0.6.1"
 description = "Look at, calibrate and measure FITS images from a GUI or the command line"
 license = "MIT"
 readme = "README.md"
