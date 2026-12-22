@@ -135,21 +135,8 @@ View > Light theme / Ctrl+Shift+L; the choice is remembered). It is kept quiet o
 - Every action still has a matching `fitskit` command. The AI controls only appear once the optional AI
   helper is turned on.
 
-`fitskit gui --classic` still opens the Phase 1 Tkinter viewer.
-
 ![window app, dark](docs/screenshots/gui_2_image_dark.png)
 ![window app, light](docs/screenshots/gui_4_photometry_light.png)
-
-## The classic viewer (`fitskit gui --classic`)
-
-- Header tab: every keyword with its plain-English meaning; click one for the full explanation. Search box filters.
-- Histogram tab: pixel values, with the on-screen display range shaded.
-- Scale / Stretch / Colours / Min / Max, the same options as `fitskit preview`.
-- Compare with...: a second file side by side (zoom is linked) or blinking.
-- Drag one FITS file onto the window to open it, or two to compare them.
-- Show command panel: every click prints the matching `fitskit` command, ready to copy.
-
-![viewer](docs/screenshots/1_single.png)
 
 ## Layout
 
@@ -169,12 +156,12 @@ src/fitskit/
   wizard.py    fitskit wizard (questionary)
   commands.py  builds the command shown for each GUI action
   qt/        the window app (PySide6): main window, calibration wizard, photometry + results panels, worker
-  gui/       shared drawing code + the classic Tkinter viewer
+  gui/       opens the window app; drawing code
   qt/tutorial.py  Help > Tutorial lessons
-packaging/   PyInstaller recipe, Windows build script, install.ps1 / uninstall.ps1 (see RELEASING.md)
+packaging/   PyInstaller recipe, Windows build scripts, Inno Setup installer (see RELEASING.md)
 docs/        USER_GUIDE.md, screenshots
 tests/       pytest; uses ../pranav/Filter sample frames when present
 ```
 
-Run the tests with `pytest`. On a Linux machine with no screen, run `xvfb-run -a pytest` so the Tk tests run too (Qt tests run off-screen anyway). `pytest -m "not slow"` skips the full-size Hanle runs. Set `FITSKIT_SAMPLE_DATA` if the sample frames are
+Run the tests with `pytest`. No screen is needed: the window tests run off-screen. `pytest -m "not slow"` skips the full-size Hanle runs. Set `FITSKIT_SAMPLE_DATA` if the sample frames are
 somewhere other than `..\pranav\Filter`.

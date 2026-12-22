@@ -12,8 +12,8 @@ to see them all, or use Edit > Copy last command), so you can learn the commands
 
 ## 1. Install
 
-**Option A: the Windows installer.** Unzip `fitskit-windows.zip`, then right-click
-`install.ps1` and choose *Run with PowerShell*. This adds two Start-menu shortcuts:
+**Option A: the Windows installer.** Run `fitskit-setup-VERSION.exe` (no admin rights needed).
+It adds these Start-menu shortcuts, among others:
 
 - **fitskit**: the window app;
 - **fitskit terminal**: a terminal where the `fitskit` command works.
@@ -143,4 +143,4 @@ fitskit never saves your keys.
 - Every error ends with a tip. `fitskit explain --last-error` explains it, using the AI helper if it is on.
 - Run `fitskit selftest` to check the installation. Set `FITSKIT_DEBUG=1` to see details of a failure.
 - "no such file or folder": check the path. Put quotes around paths that contain spaces.
-- If the window app does not start, the command line still works. Use `fitskit gui --classic` for the simple viewer.
+- If the window app does not start, the command line still works: `fitskit preview file.fits` saves a picture you can open.

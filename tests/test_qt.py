@@ -138,12 +138,22 @@ def test_wizard_threaded(win, app, night, tmp_path):
     wiz.close()
 
 
+def test_cube_planes(win, tmp_path):
+    import numpy as np
+    from astropy.io import fits
+    path = tmp_path / "cube.fits"
+    fits.PrimaryHDU(np.arange(3 * 8 * 8, dtype=np.float32).reshape(3, 8, 8)).writeto(path)
+    win.open_file(path)
+    win.plane_spin.setValue(2)
+    assert win.a.img[0, 0] == 128
+    assert "--plane 2" in win.commands[-1]
+
+
 def test_gui_flags(monkeypatch, tiny):
     calls = []
     monkeypatch.setattr(cli, "_launch_gui", lambda *a, **k: calls.append((a, k)))
     r = CliRunner().invoke(cli.app, ["gui", "--wizard"])
-    assert r.exit_code == 0 and calls[-1][1] == {"classic": False, "wizard": True}
-    assert CliRunner().invoke(cli.app, ["gui", "--wizard", "--classic"]).exit_code == 1
+    assert r.exit_code == 0 and calls[-1][1] == {"wizard": True}
 
 
 # ------------------------------------------------------------- phase 3 --

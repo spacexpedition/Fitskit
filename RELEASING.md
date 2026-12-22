@@ -4,12 +4,12 @@
 2. Run the tests (`pytest`) and the end-to-end check (`fitskit selftest`).
 3. **pip package**: `python -m build`, then `twine check dist/*`. Install the wheel in a fresh venv
    and run `fitskit selftest` there.
-4. **Windows build** (on Windows): `.\packaging\build_windows.ps1`. It makes `dist\fitskit\` and
-   `dist\fitskit-windows-VERSION.zip`, and it fails if the built program fails its self-test.
-5. Try the zip on a clean Windows machine or user account: unzip it, right-click `install.ps1` and choose
-   *Run with PowerShell*, open the Start-menu shortcuts, then run *Uninstall fitskit*.
+4. **Windows installer** (on Windows, needs Inno Setup 6): `.\packaging\build_installer.ps1`. It makes
+   `fitskit-setup-VERSION.exe`, and it fails if the built program fails its self-test.
+5. Try the installer on a clean Windows machine or user account: run it, open the Start-menu shortcuts,
+   then run *Uninstall fitskit*.
 6. **Publish** (only when ready; this can't be undone, because a version number can never be reused on PyPI):
-   `twine upload dist/fitskit-VERSION*` with a PyPI API token. Attach the Windows zip wherever learners download it.
+   `twine upload dist/fitskit-VERSION*` with a PyPI API token. Attach the Windows installer wherever learners download it.
 
 `fitskit selftest` is the smoke test for every release: it makes the practice data, runs every
 command-line step, then opens each sample file in the window app (hidden) and runs every

@@ -18,7 +18,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFileDialog, QFormLayout, QHBoxLayout, QHeaderView,
-    QLabel, QLineEdit, QMessageBox, QProgressDialog, QPushButton, QRadioButton, QTableWidget, QTableWidgetItem,
+    QLabel, QLineEdit, QMessageBox, QPushButton, QRadioButton, QTableWidget, QTableWidgetItem,
     QTextBrowser, QToolButton, QVBoxLayout, QWidget, QMenu,
 )
 
@@ -33,7 +33,7 @@ def _c(name: str) -> str:
 
 
 class Jobs:
-    """Runs fn(progress) off the GUI thread with a progress dialog. sync=True runs it here (tests)."""
+    """Runs fn(progress) off the GUI thread. sync=True runs it here (tests)."""
 
     def __init__(self, window):
         self.window = window
@@ -45,7 +45,7 @@ class Jobs:
         return bool(self._threads)
 
     def run(self, label: str, fn, on_done, on_failed=None, quiet: bool = False):
-        """Progress shows in the window's status bar (or a small dialog for windows without one)."""
+        """Progress shows in the window's status bar, unless quiet."""
         on_failed = on_failed or (lambda msg: self.window.show_error(label, msg))
         if self.sync:
             try:
@@ -54,40 +54,22 @@ class Jobs:
                 return on_failed(str(e))
             return on_done(result)
         w = self.window
-        in_bar = not quiet and hasattr(w, "job_started")
-        dlg = None
-        if in_bar:
+        if not quiet:
             w.job_started(label)
-        elif not quiet:
-            dlg = QProgressDialog(label, None, 0, 0, w)
-            dlg.setWindowTitle("fitskit")
-            dlg.setWindowModality(Qt.WindowModal)
-            dlg.setMinimumDuration(300)
-            dlg.setMinimumWidth(420)
 
         def progress(done, total, msg):
-            if in_bar:
+            if not quiet:
                 w.job_progress(done, total, msg)
-            elif dlg is not None:
-                dlg.setMaximum(max(total, 1))
-                dlg.setValue(done)
-                dlg.setLabelText(msg)
-
-        def finish(handler, value):
-            if dlg is not None:
-                dlg.reset()
-                dlg.deleteLater()
-            handler(value)
 
         holder = []
 
         def ended():
             if holder and holder[0] in self._threads:
                 self._threads.remove(holder[0])
-            if in_bar:
+            if not quiet:
                 w.job_finished()
 
-        thread = start(w, fn, progress, lambda r: finish(on_done, r), lambda m: finish(on_failed, m), ended)
+        thread = start(w, fn, progress, on_done, on_failed, ended)
         holder.append(thread)
         self._threads.append(thread)
         return thread

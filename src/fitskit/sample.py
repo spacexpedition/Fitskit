@@ -134,7 +134,6 @@ def make_sample_night(folder: str | Path, n_science: int = 6, n_bias: int = 8, n
     yy, xx = np.mgrid[:ny, :nx]
     sig = FWHM / 2.355
     field = [(rng.uniform(10, nx - 10), rng.uniform(10, ny - 10), rng.uniform(800, 8000)) for _ in range(40)]
-    truth = []
     for i in range(n_science):
         dx, dy = 1.5 * i, -1.0 * i  # the telescope drifts a little
         sky = np.full((ny, nx), SKY)
@@ -163,7 +162,6 @@ def make_sample_night(folder: str | Path, n_science: int = 6, n_bias: int = 8, n
         for (a, b), v in np.ndenumerate(w.wcs.cd):  # the CD matrix form, common in real data
             hdr[f"CD{a + 1}_{b + 1}"] = (float(v), "degrees per pixel")
         _write(dirs["Science"] / f"target_R_{i + 1:02d}.fits", img, hdr)
-        truth.append({"frame": i + 1, "shift": (dx, dy), "variable_delta_mag": variable_delta_mag(i)})
 
     refs = _write_references(folder / "references.csv", nx, scale, field)
     v, c1 = STARS["V"], STARS["C1"]
@@ -210,7 +208,7 @@ calmag:                 # real magnitudes from the stars in references.csv
   ref: references.csv
   xy: [[{v[0] * scale:.1f}, {v[1] * scale:.1f}]]
 """, encoding="utf-8")
-    return {"folder": folder, "references": folder / "references.csv", "bias": n_bias, "flat": n_flat, "science": n_science, "truth": truth,
+    return {"folder": folder, "references": folder / "references.csv", "bias": n_bias, "flat": n_flat, "science": n_science,
             "variable_xy": (v[0] * scale, v[1] * scale), "comparison_xy": (c1[0] * scale, c1[1] * scale)}
 
 

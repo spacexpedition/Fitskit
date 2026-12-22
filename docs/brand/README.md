@@ -4,7 +4,7 @@ Quiet greys and one star colour, in a Dark (default) and a Light theme. The full
 spacing, logo rules, how it applies to the app, CLI and slides) is on the fitskit design theme page. The
 values in code are in `src/fitskit/theme/__init__.py`; nothing else should hard-code a colour.
 
-Switch themes with `theme.toggle(app)` (View > Light theme, Ctrl+Shift+L once wired in). The choice is saved
+Switch themes with View > Light theme (Ctrl+Shift+L). The choice is saved
 in ~/.fitskit/theme.txt; `FITSKIT_THEME=dark|light` overrides it.
 
 | File | Use |
